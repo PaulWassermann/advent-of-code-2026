@@ -52,7 +52,7 @@ int dynarr_push(dynarr *arr, counter value) {
 
 int dynarr_peek(dynarr *arr, size_t idx, counter **out) {
     if (idx >= arr->len) {
-        printf("Tried accessing index past array length (idx=%zu, len=%zu)", idx, arr->len);
+        printf("Tried accessing index past array length (idx=%zu, len=%zu)\n", idx, arr->len);
         return DYNARR_PEEK_ERROR;
     }
 
@@ -110,11 +110,35 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    printf("Three most frequent elements:\n");
     printf("%d (count: %zu)\n", c1.value, c1.count);
     printf("%d (count: %zu)\n", c2.value, c2.count);
     printf("%d (count: %zu)\n", c3.value, c3.count);
 
-	fclose(input);
+    for (size_t i = 0; i < arr.len; i++) {
+        dynarr_peek(&arr, i, &c);
+
+        if (c->count < c1.count) {
+            c3 = c2;
+            c2 = c1;
+            c1 = *c;
+        } 
+        else if (c->count < c2.count) {
+            c3 = c2;
+            c2 = *c;
+        }
+        else if (c->count < c3.count) {
+            c3 = *c;
+        }
+ 
+    }
+
+    printf("Three least frequent elements:\n");
+    printf("%d (count: %zu)\n", c1.value, c1.count);
+    printf("%d (count: %zu)\n", c2.value, c2.count);
+    printf("%d (count: %zu)\n", c3.value, c3.count);
+
+    fclose(input);
 
 	return EXIT_SUCCESS;
 }
